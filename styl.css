@@ -1,0 +1,291 @@
+/* Importation de la police */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+    --light-bg: #F8F8F8; /* Arrière-plan général très clair */
+    --card-bg: #FFFFFF; /* Fond blanc pur pour les cartes/sections */
+    --primary-green: #4CAF50; /* Vert principal pour les accents et boutons actifs */
+    --dark-green: #388E3C; /* Vert plus foncé pour les interactions */
+    --text-dark: #333333; /* Texte sombre pour la lisibilité */
+    --text-light: #666666; /* Texte secondaire plus clair */
+    --border-color: #E0E0E0; /* Couleur de bordure subtile */
+    --disabled-bg: #E0E0E0; /* Fond pour les éléments désactivés */
+    --disabled-text: #AAAAAA; /* Texte pour les éléments désactivés */
+}
+
+/* --- Styles Généraux et Body --- */
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* --- En-tête --- */
+
+.main-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px; /* Légèrement réduit pour un look plus compact */
+    box-sizing: border-box;
+    background-color: var(--primary-green); /* Fond vert pour l'en-tête */
+    color: var(--card-bg); /* Texte blanc dans l'en-tête */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Ombre subtile */
+}
+
+.logo {
+    font-size: 20px; /* Plus grand et plus visible */
+    font-weight: 700;
+    margin: 0;
+    color: var(--card-bg); /* Texte blanc */
+}
+
+.lang-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Espacement un peu plus large */
+}
+
+.nav-link {
+    color: var(--card-bg); /* Texte blanc */
+    text-decoration: none;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.2s ease, color 0.2s ease;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-link:hover {
+    border-bottom-color: var(--card-bg); /* Bordure blanche au survol */
+}
+
+.nav-link.active {
+    border-bottom-color: var(--card-bg); /* Bordure blanche pour le lien actif */
+}
+
+/* Nouveau style pour le switch de langue inspiré de votre première demande */
+.lang-switch {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.lang-item {
+    cursor: pointer;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7); /* Gris clair pour les non-actifs */
+    transition: color 0.2s ease;
+}
+
+.lang-item.active {
+    color: var(--card-bg); /* Blanc pour l'actif */
+}
+.lang-item:hover:not(.active) {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* --- Section Tableau de Bord (Dashboard) --- */
+
+.dashboard {
+    width: 90%;
+    max-width: 700px; /* Légèrement plus étroit */
+    margin: 60px 0; /* Plus d'espace vertical */
+    padding: 35px; /* Plus de rembourrage */
+    background-color: var(--card-bg);
+    border-radius: 12px; /* Coins plus arrondis */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Ombre plus douce et plus prononcée */
+    border: 1px solid var(--border-color); /* Bordure subtile */
+    text-align: center; /* Centrage général du contenu du dashboard */
+}
+
+.dashboard h2 {
+    font-size: 28px; /* Plus grand titre */
+    font-weight: 700;
+    margin-bottom: 40px; /* Plus d'espace sous le titre */
+    color: var(--text-dark);
+    /* Pas de bordure inférieure pour un look plus épuré, ou une bordure très légère */
+    /* border-bottom: 1px solid var(--border-color); */
+    padding-bottom: 0px;
+}
+
+/* --- Informations de Compte --- */
+
+.account-info {
+    display: flex;
+    justify-content: center; /* Centrage des blocs */
+    gap: 30px; /* Plus d'espace entre les blocs */
+    margin-bottom: 50px; /* Plus d'espace sous les infos de compte */
+}
+
+.balance, .status {
+    flex: 1; /* Distribue l'espace également */
+    max-width: 250px; /* Limite la largeur des blocs */
+    padding: 25px 20px; /* Plus de rembourrage */
+    border-radius: 10px;
+    background-color: var(--light-bg); /* Fond très légèrement gris pour les infos */
+    border: 1px solid var(--border-color); /* Bordure subtile */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.balance h3, .status h3 {
+    margin: 0 0 10px 0; /* Ajustement des marges */
+    font-size: 15px;
+    color: var(--text-light); /* Texte plus clair pour les labels */
+    font-weight: 600;
+}
+
+.amount {
+    font-size: 44px; /* Taille impressionnante pour le montant */
+    font-weight: 700;
+    color: var(--primary-green); /* Vert pour le solde */
+    margin: 0;
+}
+
+.status p {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.5; /* Meilleure lisibilité */
+}
+
+/* --- Boutons d'Actions --- */
+
+.actions {
+    display: flex;
+    gap: 25px; /* Plus d'espace entre les boutons */
+    justify-content: center;
+}
+
+.actions button {
+    padding: 14px 30px; /* Plus grand rembourrage */
+    border: none;
+    border-radius: 8px; /* Coins plus arrondis */
+    font-size: 17px; /* Texte plus grand */
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    min-width: 180px; /* Largeur minimale pour les boutons */
+}
+
+.actions button:hover:not(:disabled) {
+    transform: translateY(-2px); /* Léger effet de soulèvement au survol */
+}
+
+.actions button:first-child {
+    background-color: var(--primary-green); /* Vert principal pour le bouton actif */
+    color: var(--card-bg); /* Texte blanc */
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3); /* Ombre douce verte */
+}
+
+.actions button:last-child {
+    background-color: var(--primary-green); /* Même couleur si les deux sont importants */
+    color: var(--card-bg);
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+.actions button:disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-text);
+    cursor: not-allowed;
+    box-shadow: none; /* Pas d'ombre pour les désactivés */
+    transform: none; /* Pas d'effet au survol */
+}
+
+/* --- Pied de Page --- */
+
+.main-footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0; /* Plus de rembourrage */
+    font-size: 12px; /* Légèrement plus grand */
+    color: var(--text-light);
+    border-top: 1px solid var(--border-color); /* Bordure subtile */
+    margin-top: auto;
+    background-color: var(--card-bg); /* Fond blanc pour le footer */
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05); /* Ombre au-dessus */
+}
+
+/* --- MEDIA QUERIES (Réactivité Mobile) --- */
+
+@media (max-width: 768px) {
+    
+    .main-header {
+        padding: 15px 20px;
+        flex-wrap: wrap; /* Permet aux éléments de passer à la ligne */
+        justify-content: center;
+        gap: 15px; /* Espacement si les éléments se séparent */
+    }
+    
+    .logo {
+        font-size: 18px;
+        width: 100%; /* Le logo prend toute la largeur */
+        text-align: center;
+    }
+
+    .lang-nav {
+        gap: 15px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+    
+    .dashboard {
+        width: 95%;
+        padding: 25px;
+        margin: 40px 0;
+    }
+    
+    .dashboard h2 {
+        font-size: 22px;
+        margin-bottom: 30px;
+    }
+
+    .account-info {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .balance, .status {
+        max-width: none; /* Supprime la limite de largeur */
+        padding: 20px;
+    }
+
+    .amount {
+        font-size: 38px;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .actions button {
+        width: 100%;
+        padding: 12px 0;
+        font-size: 16px;
+        min-width: unset; /* Supprime la largeur minimale */
+    }
+
+    .main-footer {
+        padding: 15px 0;
+        font-size: 11px;
+    }
+}

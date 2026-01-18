@@ -1,0 +1,219 @@
+/* Importation de la police */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+:root {
+    --dark-bg: #1A1A2E; /* Arrière-plan foncé principal */
+    --card-bg-light: #30304D; /* Arrière-plan des cartes (légèrement plus clair) */
+    --text-color: #E0E0E0; /* Couleur du texte clair */
+    --primary-color: #2D9CDB; /* Bleu pour les liens actifs */
+}
+
+/* --- Styles Généraux et Body --- */
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; /* S'assure que le fond couvre tout l'écran */
+    box-sizing: border-box; 
+    overflow-x: hidden;
+}
+
+/* --- En-tête --- */
+
+.main-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.logo {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-color);
+}
+
+.lang-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-link {
+    color: var(--text-color);
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.2s ease;
+}
+
+.nav-link.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.lang-switch {
+    display: flex;
+    gap: 10px;
+    color: #999999;
+}
+
+.lang-item {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.lang-item.active {
+    color: var(--text-color);
+}
+
+/* --- Section Titres --- */
+
+.content-wrapper {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.title-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #AAAAAA;
+    margin: 0;
+}
+
+/* --- Grille des Banques --- */
+
+.bank-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 200px); 
+    gap: 30px; 
+    justify-content: center;
+}
+
+.bank-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* Utilise space-around pour espacer l'image et le nom */
+    align-items: center;
+    height: 200px;
+    width: 200px;
+    padding: 20px; /* Ajouté pour donner de l'espace aux bords */
+    box-sizing: border-box;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.bank-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Styles pour les Logos des Banques --- */
+.bank-logo {
+    max-width: 100%; /* S'assure que le logo ne déborde pas de la carte */
+    max-height: 70%; /* Limite la hauteur du logo pour laisser de la place au nom */
+    object-fit: contain; /* Redimensionne l'image pour qu'elle tienne dans la zone sans être coupée */
+    margin-bottom: 10px; /* Espace entre le logo et le nom */
+}
+
+.bank-name {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.2);
+    align-self: flex-end; /* Aligne le nom en bas de la carte */
+}
+
+/* Couleurs des fonds des Banques (approximatives) */
+.golomt-bg { background-color: #5D3FD3; } 
+.khan-bg { background-color: #1A703C; } 
+.tdb-bg { background-color: #2D6399; } 
+.mogol-bg { background-color: #2C7A87; } 
+
+/* --- Pied de Page --- */
+
+.main-footer {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 11px;
+    color: #555555;
+    border-top: 1px solid #30304D;
+}
+
+/* --- MEDIA QUERIES (Réactivité Mobile) --- */
+
+@media (max-width: 600px) {
+    
+    .main-header {
+        padding: 15px 20px;
+    }
+    
+    .logo {
+        font-size: 14px;
+    }
+
+    .lang-nav {
+        gap: 10px;
+    }
+
+    .main-title {
+        font-size: 24px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .bank-grid {
+        grid-template-columns: 1fr; 
+        width: 100%;
+        max-width: 250px; 
+        gap: 20px;
+    }
+
+    .bank-card {
+        width: 100%;
+        height: 150px;
+        padding: 15px;
+    }
+    
+    /* Ajustement de la taille du logo sur mobile si nécessaire */
+    .bank-logo {
+        max-height: 60%; /* Peut être ajusté si les logos sont trop grands sur mobile */
+    }
+
+    .main-footer {
+        padding: 10px 0;
+    }
+}

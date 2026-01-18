@@ -1,0 +1,361 @@
+/* Importation d'une police similaire à l'originale (Open Sans semble très proche) */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+
+/* --- STYLES GÉNÉRAUX --- */
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    background-color: #F8F8F8;
+    color: #333333; 
+    /* Utilisation de min-height pour s'assurer que le contenu est centré sur les grands écrans */
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box; 
+    overflow-x: hidden;
+}
+
+/* --- LIEN "Page d'accueil" en haut --- */
+.top-home-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #2D9CDB; 
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    z-index: 10; 
+}
+
+.top-home-link:hover {
+    background-color: rgba(45, 156, 219, 0.1);
+}
+
+.top-home-link svg {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    stroke: currentColor;
+    transform: rotate(180deg); 
+}
+
+
+/* Bande bleue en haut */
+.header-band {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #2D9CDB; 
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.header-content {
+    text-align: center;
+    color: white; 
+    position: relative;
+    top: -15px;
+}
+
+.tdb-icon {
+    width: 50px; 
+    height: 50px;
+    margin-bottom: 8px;
+}
+
+.tdb-title {
+    font-size: 30px; 
+    font-weight: 700;
+    margin: 0;
+}
+
+.tdb-subtitle {
+    font-size: 13px;
+    color: #E0E0E0;
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+/* Conteneur principal du formulaire */
+.login-container {
+    background-color: #FFFFFF; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 30px 40px 40px; /* Légère augmentation du padding vertical par défaut */
+    width: 380px; 
+    max-width: calc(100% - 40px);
+    position: relative;
+    z-index: 2;
+    margin-top: 130px; 
+    margin-bottom: 60px; /* Ajout d'une marge pour ne pas chevaucher le footer sur grand écran */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.input-icon-group {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    background-color: white;
+    border: 1px solid #DDDDDD; 
+    border-radius: 6px; 
+    padding: 0 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-icon {
+    color: #999999;
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* Ciblage des inputs text et password */
+.input-icon-group input[type="text"],
+.input-icon-group input[type="password"] {
+    flex-grow: 1;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #333333;
+    padding: 0;
+}
+
+.input-icon-group input::placeholder {
+    color: #AAAAAA;
+}
+
+.input-icon-group:focus-within {
+    border-color: #2D9CDB;
+    box-shadow: 0 0 0 3px rgba(45, 156, 219, 0.2);
+}
+
+.password-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 8px;
+    opacity: 0.8;
+}
+
+.password-toggle svg {
+    color: #999999;
+    width: 18px;
+    height: 18px;
+}
+
+/* --- CHECKBOX / RADIO --- */
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px; 
+    padding-left: 5px; 
+}
+
+.checkbox-group input[type="radio"] {
+    /* Styles pour la radio button personnalisée */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #BBBBBB;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    margin-right: 10px;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.checkbox-group input[type="radio"]:checked {
+    border-color: #2D9CDB; 
+}
+
+.checkbox-group input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #2D9CDB; 
+}
+
+.checkbox-group label {
+    font-size: 14px;
+    color: #555555;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+/* --- BOUTON DE CONNEXION --- */
+
+.login-button {
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(to right, #4A90E2 0%, #2D6EAA 100%); 
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(45, 156, 219, 0.3);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.login-button:hover:not(:disabled) { /* Ajout de :not(:disabled) pour de meilleures performances */
+    box-shadow: 0 6px 15px rgba(45, 156, 219, 0.5);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.button-arrow {
+    margin-left: 8px;
+    color: white;
+    width: 16px;
+    height: 16px;
+}
+
+/* --- FOOTER --- */
+
+.footer {
+    position: absolute; 
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 11px;
+    color: #999999;
+    background-color: #F8F8F8;
+    border-top: 1px solid #EEEEEE;
+    z-index: 1; /* Pour être sous le login-container */
+}
+
+/* --- MESSAGE FORMULAIRE --- */
+#formMessage {
+    width: 100%;
+    text-align: center;
+    margin-top: 15px; 
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+
+@media (max-width: 550px) {
+    /* 1. Réinitialisation de l'alignement pour éviter le centrage vertical qui peut écraser le contenu */
+    body {
+        align-items: center; 
+        min-height: auto; /* Permet au body de s'étendre naturellement */
+        padding-top: 0;
+        padding-bottom: 0; /* Important pour les petits écrans */
+    }
+
+    /* 2. Bande d'en-tête */
+    .header-band {
+        height: 120px;
+    }
+    
+    .header-content {
+        top: -10px;
+    }
+    
+    .tdb-icon {width: 45px;height: 45px;margin-bottom: 5px;}
+    .tdb-title {font-size: 26px;}
+    .tdb-subtitle {font-size: 12px;}
+    
+    /* 3. Lien de retour */
+    .top-home-link {
+        top: 15px;
+        left: 15px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+    .top-home-link svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    /* 4. Conteneur de connexion (le plus important) */
+    .login-container {
+        padding: 20px; /* Moins de padding sur les côtés */
+        width: 100%;
+        max-width: 100%; /* S'étale sur toute la largeur disponible */
+        margin-top: 90px;
+        margin-bottom: 20px; /* Réduit la marge en bas sur mobile */
+        border-radius: 0; /* Supprime le rayon sur les bords si vous voulez un design plein écran */
+        box-shadow: none; /* Supprime l'ombre portée pour un design plus plat */
+    }
+    
+    /* 5. Champs de formulaire (légèrement plus petits) */
+    .form-group {margin-bottom: 20px;}
+    .input-icon-group {height: 42px;padding: 0 12px;}
+    .input-icon {width: 16px;height: 16px;margin-right: 10px;}
+    
+    .input-icon-group input[type="text"], 
+    .input-icon-group input[type="password"] {
+        font-size: 14px;
+    }
+    
+    .password-toggle svg {width: 16px;height: 16px;}
+    
+    .checkbox-group {margin-bottom: 30px;padding-left: 0;}
+    .checkbox-group input[type="radio"] {width: 18px;height: 18px;}
+    .checkbox-group input[type="radio"]:checked::after {width: 9px;height: 9px;}
+    .checkbox-group label {font-size: 13px;}
+    
+    .login-button {padding: 12px 15px;font-size: 15px;}
+    .button-arrow {width: 14px;height: 14px;}
+
+    /* 6. Pied de page (position statique) */
+    .footer {
+        position: relative; /* N'est plus fixé en bas de l'écran */
+        padding: 10px 20px;
+        font-size: 10px;
+        border-top: none;
+        background-color: transparent;
+        width: auto; /* Permet un padding horizontal si nécessaire */
+        margin-top: 20px;
+    }
+}
